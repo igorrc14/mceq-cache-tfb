@@ -1,0 +1,113 @@
+{
+  "fonte": {
+    "arquivo": "ph.json",
+    "uuid": "91a66052-9d86-446c-b31a-eadbd669ed08",
+    "nome": "Continuous Benchmarking Run 2025-01-30 18:47:41",
+    "ambiente": "Citrine",
+    "commit": "523534bb61450e3522d775a749ad060753e26e3a"
+  },
+  "contagens": {
+    "implementacoes_no_arquivo": 841,
+    "com_teste_query": 535,
+    "com_teste_cached_query": 128,
+    "com_os_dois_testes": 121,
+    "excluidos": 10,
+    "pares_validos": 111
+  },
+  "alpha": 0.05,
+  "shapiro_wilk_d": {
+    "W": 0.9414134803628135,
+    "p": 0.00010287907604131718,
+    "normalidade_rejeitada": true
+  },
+  "teste_confirmatorio": "wilcoxon",
+  "teste_t": {
+    "teste": "t pareado unilateral (H1: mu_d < 0) sobre d = ln(cache) - ln(SGBD)",
+    "n": 111,
+    "gl": 110,
+    "t": -14.920742743027727,
+    "p": 1.711367608761782e-28,
+    "media_d": -2.2667766332073453,
+    "dp_d": 1.6005888013644365,
+    "razao_geometrica": 0.10364573042239895,
+    "ic95_razao": [
+      0.076700371631882,
+      0.14005717581591606
+    ],
+    "d_z": -1.4162142277110843
+  },
+  "wilcoxon": {
+    "teste": "Wilcoxon de postos sinalizados unilateral (H1: pseudomediana de d < 0)",
+    "n": 111,
+    "W": 219.0,
+    "p": 9.461483286156296e-18,
+    "hodges_lehmann_d": -2.396603400243941,
+    "razao_hl": 0.09102660976193054,
+    "ic95_razao_hl": [
+      0.07058130470694887,
+      0.12069753044733
+    ],
+    "rank_biserial": -0.9295366795366795
+  },
+  "decisao_H0": "rejeitada",
+  "exploratorias": {
+    "um_por_projeto": {
+      "n": 48,
+      "t": {
+        "teste": "t pareado unilateral (H1: mu_d < 0) sobre d = ln(cache) - ln(SGBD)",
+        "n": 48,
+        "gl": 47,
+        "t": -11.496837874406841,
+        "p": 1.4711806567771047e-15,
+        "media_d": -2.336869070706212,
+        "dp_d": 1.4082397282855497,
+        "razao_geometrica": 0.09662970588430632,
+        "ic95_razao": [
+          0.06419825412966201,
+          0.1454447661525013
+        ],
+        "d_z": -1.6594256104045686
+      },
+      "wilcoxon": {
+        "teste": "Wilcoxon de postos sinalizados unilateral (H1: pseudomediana de d < 0)",
+        "n": 48,
+        "W": 17.0,
+        "p": 7.354117315117037e-13,
+        "hodges_lehmann_d": -2.402887186605173,
+        "razao_hl": 0.0904564113716685,
+        "ic95_razao_hl": [
+          0.06101145186101003,
+          0.13881457824682403
+        ],
+        "rank_biserial": -0.9710884353741497
+      }
+    },
+    "por_nivel": {
+      "1": {
+        "n": 111,
+        "razao_geometrica": 0.4189148680387777,
+        "ic95_razao": [
+          0.3305281782000512,
+          0.5309370826402944
+        ]
+      },
+      "10": {
+        "n": 111,
+        "razao_geometrica": 0.13858006056268268,
+        "ic95_razao": [
+          0.10557182732722875,
+          0.18190869355733555
+        ]
+      },
+      "20": {
+        "n": 111,
+        "razao_geometrica": 0.10364573042239895,
+        "ic95_razao": [
+          0.076700371631882,
+          0.14005717581591606
+        ]
+      }
+    }
+  },
+  "n_testes_inferenciais": 8
+}
