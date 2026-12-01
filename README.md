@@ -1,6 +1,6 @@
 # Estratégias de Cache de Build no Bazel em CI (Zheng, Adams e Hassan, 2024)
 
-Projeto Final de MCEQ 12576 (PUC-Campinas, 2º semestre de 2026) — branch `bazel`.  
+Projeto Final de MCEQ 12576 (PUC-Campinas, 2º semestre de 2026).  
 Equipe: Igor Ribeiro Cunha (RA 24004831) e Pedro Pelaes Malinconico (RA 24010009).
 
 ## Pergunta de pesquisa
@@ -26,7 +26,7 @@ Em projetos open-source com Bazel avaliados no experimento de Zheng, Adams e Has
 
 ## Como reexecutar
 
-Requer Python 3.10 ou superior.
+Requer Python 3.12 ou superior (as versões fixadas em `requirements.txt` não instalam em versões anteriores).
 
 ```bash
 pip install -r requirements.txt
@@ -54,6 +54,6 @@ scripts/analise.py                        limpeza, testes, tabelas e figura
 ## Regras aplicadas e decisões técnicas
 
 1. **Limpeza:** filtram-se apenas builds bem-sucedidos (`status == 'success'`, `elapsed_time > 0`, excluindo 21.902 falhas = 22,8%), descarta-se o commit inicial `id == 0` (*cold start*/cache vazio) e mantêm-se somente commits com pelo menos uma repetição bem-sucedida em cada um dos 4 níveis (828 commits comuns em 69 projetos; 2 projetos excluídos: `grpc-proto` e `tflite-support`).
-2. **Agregação em blocos:** em cada célula `(projeto, commit, estratégia)` toma-se a mediana das repetições bem-sucedidas disponíveis (mínimo 1) e, depois, a mediana por projeto dentro de cada estratégia.
+2. **Agregação em blocos:** em cada célula `(projeto, commit, estratégia)` toma-se a mediana das repetições bem-sucedidas disponíveis (mínimo 1) e, depois, a mediana por projeto dentro de cada estratégia. O protocolo cita "5 repetições" por commit, mas nem toda célula tem exatamente 5: das 3.312 células dos commits comuns, 59 têm menos de 5 repetições bem-sucedidas e 11 têm mais de 5 (até 10, no cache remoto de `autodiff_autodiff` e `bazelbuild_bazel-toolchains`, que aparecem com execuções extras no arquivo original). Em todos os casos usa-se a mediana das repetições bem-sucedidas existentes.
 3. **Teste principal (Friedman + Wilcoxon-Holm):** Friedman nos 69 blocos ($W$ de Kendall). Como $p < 0{,}05$, aplica-se Wilcoxon pareado bilateral sobre as **diferenças logarítmicas** $d_i = \ln(T_{A,i}) - \ln(T_{B,i})$ com `zero_method="wilcox"` (diferenças nulas descartadas) e ajuste step-down de **Holm** para os 6 pares. A razão de tempos de Hodges-Lehmann ($\exp(\text{HL}(d_i))$) e seu IC 95% são calculados pela mediana das médias de Walsh com aproximação normal de Hollander & Wolfe.
 4. **Sensibilidade:** ANOVA em blocos sobre $\ln(\text{tempo})$ com teste de esfericidade de Mauchly, correção de Greenhouse-Geisser, $\eta^2_p$ e pós-teste *t* pareado com ajuste de Holm.
