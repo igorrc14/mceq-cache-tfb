@@ -1,2 +1,4 @@
+dados/brutos/*.csv
 dados/brutos/*.json
 __pycache__/
+*.pyc
